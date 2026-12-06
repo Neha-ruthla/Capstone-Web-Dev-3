@@ -1,6 +1,6 @@
 # MediCare Pro – Hospital Management System
 
-**MediCare Pro** is a web-based Hospital Management System developed using the MERN Stack. It provides a centralized platform to manage hospital operations, patient information, doctors, appointments, admissions, medical records, pharmacy, billing, and other healthcare services.
+**MediCare Pro** is a web-based Hospital Management System developed using the MERN Stack. It provides a centralized platform to manage hospital-related information, patient details, doctors, departments, and appointments.
 
 The system is designed to simplify hospital administration, improve information management, and provide patients with convenient access to healthcare services through a dedicated Patient Portal.
 
@@ -8,15 +8,18 @@ The system is designed to simplify hospital administration, improve information 
 
 MediCare Pro is developed as a Web Development III Capstone Project. It combines a React-based frontend with a Node.js and Express.js backend and MongoDB database to provide an organized hospital management solution.
 
-The application includes an administrative dashboard for managing hospital activities and a Patient Portal for accessing appointments, medical information, prescriptions, and support services.
+The application provides two main user roles:
+
+- **Admin:** Manages hospital information, doctors, departments, patients, appointments, and other administrative activities.
+- **Patient:** Accesses the Patient Portal to manage personal information and use available patient services.
 
 ## Features
 
 ### 1. Admin Dashboard
 - Centralized hospital management dashboard.
-- Manage hospital operations through different modules.
+- Manage hospital information through available modules.
 - Add, view, update, and delete records.
-- Manage departments and hospital staff.
+- Manage departments and doctor information.
 - Monitor important hospital information.
 
 ### 2. Patient Management
@@ -28,7 +31,7 @@ The application includes an administrative dashboard for managing hospital activ
 ### 3. Doctor Management
 - Add and manage doctor profiles.
 - Maintain doctor details and specializations.
-- Manage doctor information and schedules.
+- Organize doctor information according to departments.
 
 ### 4. Department Management
 - Create and manage hospital departments.
@@ -38,45 +41,20 @@ The application includes an administrative dashboard for managing hospital activ
 ### 5. Appointment Management
 - Manage patient appointments.
 - Maintain appointment details.
-- Organize doctor schedules and appointment information.
+- Organize appointment-related information.
 
-### 6. Admission Management
-- Maintain patient admission records.
-- Manage admission-related information.
-- Organize hospital admission details.
+### 6. Patient Portal
+- Dedicated portal for patients.
+- Access available patient services.
+- View relevant personal and appointment information.
 
-### 7. Medical Records
-- Maintain patient medical records.
-- Store diagnosis and treatment information.
-- Access patient medical history.
-
-### 8. Pharmacy Management
-- Manage medicine records.
-- Maintain medicine information and stock details.
-- Organize pharmacy-related information.
-
-### 9. Prescription Management
-- Maintain patient prescriptions.
-- Manage prescription information.
-- Allow patients to access their prescriptions.
-
-### 10. Billing Management
-- Maintain patient billing records.
-- Manage invoice and payment information.
-- Organize billing-related details.
-
-### 11. Staff Management
-- Maintain hospital staff information.
-- Manage staff records and details.
-
-### 12. Notification Management
-- Admin can create and manage notifications.
-- Patients can view notifications sent by the administration.
-- Provides communication between hospital administration and patients.
-
-### 13. Patient Support
+### 7. Patient Support
 - Help Center with useful information and frequently asked questions.
 - Customer Care section for patient assistance and contact information.
+
+### Additional Backend Modules
+
+The project structure also includes backend models and route modules for admissions, medical records, medicines, prescriptions, billing, staff, doctor schedules, notifications, and audit logs. The availability of these modules depends on their implementation and integration in the application.
 
 ## Technology Stack
 
@@ -87,11 +65,14 @@ The application includes an administrative dashboard for managing hospital activ
 | Styling | CSS |
 | Backend | Node.js |
 | Backend Framework | Express.js |
-| Database | MongoDB |
+| Database | MongoDB Atlas |
 | ODM | Mongoose |
 | Authentication | JSON Web Token (JWT) |
 | Icons | Lucide React |
+| API Testing | Postman |
 | Version Control | Git and GitHub |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 
 ## Project Structure
 
@@ -170,9 +151,11 @@ MediCare-Pro/
 
 ### Prerequisites
 
+Make sure the following tools are installed:
+
 - Node.js
 - npm
-- MongoDB
+- MongoDB Atlas account or local MongoDB
 - Git
 - Visual Studio Code
 
@@ -197,13 +180,15 @@ cd server
 npm install
 ```
 
-a `.env` file inside the server directory and configure the required environment variables:
+Create a `.env` file inside the server directory and configure the required environment variables:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ```
+
+Replace the placeholder values with your actual configuration. Never upload your `.env` file or expose secret credentials on GitHub.
 
 Start the backend server using the development command configured in the backend package:
 
@@ -220,7 +205,7 @@ cd client
 npm install
 ```
 
-Configure the backend API URL in the frontend environment file:
+Create a `.env` file inside the client directory:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -236,7 +221,7 @@ The frontend can be accessed through the local URL provided by Vite.
 
 ## Backend API Modules
 
-The backend is organized into separate route modules for managing different hospital operations.
+The backend is organized into separate route modules for different hospital-related operations.
 
 | Module | API Route |
 |---|---|
@@ -255,20 +240,59 @@ The backend is organized into separate route modules for managing different hosp
 | Doctor Schedules | `/api/doctor-schedules` |
 | Audit Logs | `/api/audit-logs` |
 
+The availability of individual endpoints depends on their implementation and configuration in the backend.
+
 ## Authentication and Security
+
+The application includes the following authentication and security mechanisms:
 
 - JWT-based authentication.
 - Protected backend routes.
 - Authentication middleware.
-- Role-based access management.
+- Role-based access management for Admin and Patient access.
 - Environment variables for sensitive configuration.
-- Database credentials are kept outside the source code.
+- Database credentials kept outside the source code.
+
+## Deployment
+
+MediCare Pro is deployed using the following platforms:
+
+### Frontend – Vercel
+
+The React frontend is deployed on Vercel.
+
+**Live Application:**  
+https://capstone-web-dev-3-psi.vercel.app
+
+### Backend – Render
+
+The Node.js and Express.js backend is deployed on Render.
+
+**Backend API:**  
+https://medicare-pro-api-1qgg.onrender.com
+
+The backend uses environment variables for database connectivity and other sensitive configuration.
+
+### Deployment Configuration
+
+| Component | Configuration |
+|---|---|
+| Frontend Platform | Vercel |
+| Frontend Root Directory | `client` |
+| Frontend Environment Variable | `VITE_API_URL` |
+| Backend Platform | Render |
+| Backend Root Directory | `server` |
+| Backend Build Command | `npm install` |
+| Backend Start Command | `npm start` |
+| Database | MongoDB Atlas |
+| Backend Database Variable | `MONGODB_URI` |
 
 ## Documentation
 
 Additional project documentation is available in the `docs/` directory.
 
 It includes:
+
 - API planning.
 - Backend implementation checklist.
 - Project features and roles.
@@ -280,11 +304,13 @@ It includes:
 
 ## Future Enhancements
 
+The following features can be considered for future development:
+
 - Advanced hospital analytics and reporting.
 - Improved appointment scheduling.
 - Online payment gateway integration.
 - Enhanced patient communication.
-- Additional healthcare management features.
+- Expanded healthcare management features.
 - Improved security and validation.
 
 ## Project Details
